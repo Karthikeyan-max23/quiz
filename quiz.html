@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Java Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+
+    .quiz-container {
+      max-width: 600px;
+      background: #fff;
+      padding: 20px;
+      margin: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    .question {
+      margin-bottom: 20px;
+    }
+
+    .options label {
+      display: block;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="quiz-container">
+  <h2>Java Programming Quiz</h2>
+
+  <form id="quizForm">
+
+    <!-- Question 1 -->
+    <div class="question">
+      <p>1. What is the size of int in Java?</p>
+      <div class="options">
+        <label><input type="radio" name="q1" value="a"> 2 bytes</label>
+        <label><input type="radio" name="q1" value="b"> 4 bytes</label>
+        <label><input type="radio" name="q1" value="c"> 8 bytes</label>
+        <label><input type="radio" name="q1" value="d"> Depends on the system</label>
+      </div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question">
+      <p>2. Which keyword is used to inherit a class in Java?</p>
+      <div class="options">
+        <label><input type="radio" name="q2" value="a"> this</label>
+        <label><input type="radio" name="q2" value="b"> super</label>
+        <label><input type="radio" name="q2" value="c"> extends</label>
+        <label><input type="radio" name="q2" value="d"> implements</label>
+      </div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question">
+      <p>3. What is the default value of a boolean variable in Java?</p>
+      <div class="options">
+        <label><input type="radio" name="q3" value="a"> true</label>
+        <label><input type="radio" name="q3" value="b"> false</label>
+        <label><input type="radio" name="q3" value="c"> 0</label>
+        <label><input type="radio" name="q3" value="d"> null</label>
+      </div>
+    </div>
+
+    <button type="button" onclick="checkAnswers()">Submit</button>
+    <div class="result" id="result"></div>
+  </form>
+</div>
+
+<script>
+  function checkAnswers() {
+    const answers = {
+      q1: 'b', // 4 bytes
+      q2: 'c', // extends
+      q3: 'b'  // false
+    };
+
+    let score = 0;
+
+    for (let key in answers) {
+      const selected = document.querySelector(`input[name="${key}"]:checked`);
+      if (selected && selected.value === answers[key]) {
+        score++;
+      }
+    }
+
+    document.getElementById('result').innerText = `You scored ${score} out of 3.`;
+  }
+</script>
+
+</body>
+</html>
